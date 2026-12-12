@@ -160,3 +160,18 @@ article b{color:var(--gold)}
   #notice{grid-column:1/-1}
 }
 @media(max-width:370px){#help{font-size:14px;padding:0 10px}.brand{font-size:19px}footer{font-size:10px}}
+.telegram{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 17px;border-radius:30px;border:1px solid #ffffff50;background:#131315ed;color:white;text-decoration:none;font-size:14px;font-weight:700}
+.telegram svg{fill:#63c7ff;stroke:none}
+.telegram:hover{border-color:#63c7ff}
+.stay{display:none;align-self:center;text-align:center;width:min(90vw,540px);padding:18px 16px 22px;background:#09090bf5;border-top:1px solid #ffffff30}
+body.reading:has(#share:not([hidden])) .stay{display:block}
+.stay strong{font-size:19px;letter-spacing:-.03em}
+.stay p{font-size:14px;line-height:1.5;color:#d4d4d9;margin:8px auto 15px;text-wrap:pretty}
+.stay .telegram{background:#83d4ff;border:0;color:#091822}
+.stay .telegram svg{fill:currentColor}
+.stay .telegram:hover{background:#b4e6ff}
+@media(max-width:720px){
+  header .telegram{font-size:13px;padding:0 12px;gap:5px}
+  .stay{padding:16px 8px 24px}
+  .stay p{font-size:13px}
+}
