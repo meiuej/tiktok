@@ -122,6 +122,9 @@ function start({counts,days,hours,username}, sample=false){
   slides=[];
   index=0;
   const rows=[];
+  function stat(icon,title,value,subtitle){
+    slides.push([title,value,subtitle,null,icon]);
+  }
   for(const [key] of categories){
     if(!counts[key]) continue;
     const n=counts[key];
@@ -129,29 +132,29 @@ function start({counts,days,hours,username}, sample=false){
     if(key==='Просмотры'){
       const dates=Object.keys(days).sort();
       const average=Math.round(n/dates.length);
-      slides.push([username?`@${username}, это твоя лента`:average>=100?'Марафон большого пальца':'Твой год в ленте',format(n),
-        `Просмотров за год. Дней с TikTok — ${dates.length}. В среднем за такой день — ${quantity(average,'просмотр','просмотра','просмотров')}.`]);
+      stat(key,username?`@${username}, это твоя лента`:average>=100?'Марафон большого пальца':'Твой год в ленте',format(n),
+        `Просмотров за год. Дней с TikTok — ${dates.length}. В среднем за такой день — ${quantity(average,'просмотр','просмотра','просмотров')}.`);
       const [date,total]=peak(days);
       const calendar=new Date(date);
       const day=calendar.toLocaleDateString('ru',{day:'numeric',month:'long',timeZone:'UTC'});
       const weekday=calendar.toLocaleDateString('ru',{weekday:'long',timeZone:'UTC'});
-      if(dates.length>1) slides.push([total>average*2?'«Ещё одно и спать»':'Твой рекордный день',day,
-        `Это ${weekday}. За день — ${quantity(total,'просмотр','просмотра','просмотров')}. `+(total>average?`На ${format(total-average)} больше твоего среднего.`:'Редкое постоянство!')]);
+      if(dates.length>1) stat('date',total>average*2?'«Ещё одно и спать»':'Твой рекордный день',day,
+        `Это ${weekday}. За день — ${quantity(total,'просмотр','просмотра','просмотров')}. `+(total>average?`На ${format(total-average)} больше твоего среднего.`:'Редкое постоянство!'));
       let run=1,longest=1;
       for(let i=1;i<dates.length;i++){
         run=Date.parse(dates[i])-Date.parse(dates[i-1])===86400000?run+1:1;
         longest=Math.max(longest,run);
       }
-      if(longest>=3) slides.push([longest>=30?'Сериал без выходных':'У тебя серия!',format(longest),
-        `Твоя самая длинная серия — ${quantity(longest,'день','дня','дней')} подряд с TikTok. ${longest>=30?'Даже по воскресеньям.':'Каждый день — новый эпизод.'}`]);
+      if(longest>=3) stat('streak',longest>=30?'Сериал без выходных':'У тебя серия!',format(longest),
+        `Твоя самая длинная серия — ${quantity(longest,'день','дня','дней')} подряд с TikTok. ${longest>=30?'Даже по воскресеньям.':'Каждый день — новый эпизод.'}`);
       if(peak(hours)){
         const [hour,n]=peak(hours);
         const title=hour<5?'Ночная смена':hour<10?'Лента вместо будильника':hour<13?'Утренний эфир':hour<17?'Перерыв на TikTok':hour<21?'Вечерний сеанс':'Сова на связи';
-        slides.push([title,hour+':00',`С ${hour}:00 до ${hour}:59 — твой пик: ${quantity(n,'просмотр','просмотра','просмотров')}. Время указано как в выгрузке.`]);
+        stat('time',title,hour+':00',`С ${hour}:00 до ${hour}:59 — твой пик: ${quantity(n,'просмотр','просмотра','просмотров')}. Время указано как в выгрузке.`);
       }
     }else{
       const [title,subtitle]=caption(key,n,counts);
-      slides.push([title,format(n),subtitle]);
+      stat(key,title,format(n),subtitle);
     }
   }
   slides.push(['Твой 2026',null,null,rows]);
@@ -162,22 +165,45 @@ function start({counts,days,hours,username}, sample=false){
   show();
   $('#next').focus({preventScroll:true});
 }
-function show(){
+const statIcons={
+  'Просмотры':'M7 4L20 12 7 20Z',
+  'Лайки':'M12 21 3.8 13A5.9 5.9 0 0 1 12 4.6 5.9 5.9 0 0 1 20.2 13Z',
+  'В избранном':'M5 21V4Q5 3 6 3H18Q19 3 19 4V21L12 16Z',
+  'Комментарии':'M8 19 3 22 4 16A9.7 9 0 1 1 8 19ZM8 10H16M8 14H13',
+  'Поделились видео':'M3 19Q3 8 13 8V3L22 11 13 19V14Q6 14 3 19Z',
+  'Поисковые запросы':'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15L22 22',
+  'Новые подписки':'M14 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M2 21a8 7 0 0 1 16 0M19 8v6m-3-3h6',
+  date:'M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7M8 15L11 18 16 13',
+  time:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6V12L16 15',
+  streak:'M14 2 4 14H11L10 22 20 10H13Z'
+};
+function show(direction=1){
+  cancelDrag();
   moveDrops(index+1,reducedMotion.matches);
   const [title,value,subtitle,rows]=slides[index];
   $('#counter').textContent=`${demo?'ДЕМО · ':''}TIKTOK WRAPPED 2026  /  ${index+1} ИЗ ${slides.length}`;
   $('#steps').replaceChildren(...slides.map((_,i)=>{
     const bar=document.createElement('i');
     if(i<=index) bar.className='filled';
+    if(i===index) bar.classList.add('current');
     return bar;
   }));
   const article=$('article');
   article.replaceChildren();
+  article.style.setProperty('--direction',direction);
+  article.style.setProperty('--accent',['#ffcf61','#bcf4d6','#bca4ff'][index%3]);
   function add(tag,text){
     const element=document.createElement(tag);
     element.textContent=text;
     article.append(element);
     return element;
+  }
+  if(!rows){
+    const badge=add('span','');
+    badge.className='stat-icon';
+    badge.setAttribute('aria-hidden','true');
+    const type=slides[index][4];
+    badge.innerHTML=`<svg viewBox="0 0 24 24"><path pathLength="1" d="${statIcons[type]}"/></svg>`;
   }
   add('h2',title);
   if(rows){
@@ -190,7 +216,7 @@ function show(){
     }
   }else{
     const number=add('strong',value);
-    number.style.color=['#ffcf61','#bcf4d6','#bca4ff'][index%3];
+    number.style.color='var(--accent)';
     while(number.scrollWidth>article.clientWidth && parseFloat(getComputedStyle(number).fontSize)>22)
       number.style.fontSize=parseFloat(getComputedStyle(number).fontSize)-2+'px';
     add('p',subtitle);
@@ -211,13 +237,16 @@ function show(){
   $('#next').hidden=!!rows;
   for(const id of ['#share','#save','#again']) $(id).hidden=!rows;
   $('#notice').textContent='';
-  if(rows) prepareCard(rows,demo,index+1);
+  if(rows){
+    prepareCard(rows,demo,index+1);
+    if(!reducedMotion.matches) celebrate();
+  }
   else clearCard();
   cue(rows?'final':'page');
 }
 $('#next').onclick=()=>{index=(index+1)%slides.length;show()};
 $('#again').onclick=()=>$('#next').click();
-$('#prev').onclick=()=>{if(index){index--;show()}};
+$('#prev').onclick=()=>{if(index){index--;show(-1)}};
 $('#exit').onclick=()=>{
   document.body.classList.remove('reading');
   stopDrops();
@@ -234,11 +263,60 @@ document.onkeydown=e=>{
   if(e.key==='ArrowLeft') $('#prev').click();
   if(e.key==='Escape') $('#exit').click();
 };
-let touch;
-$('#story').ontouchstart=e=>touch=e.touches[0].clientX;
-$('#story').ontouchend=e=>{
-  const dx=e.changedTouches[0].clientX-touch;
-  if(Math.abs(dx)>60) $(dx<0?'#next':'#prev').click();
+function celebrate(){
+  const particles=document.createElement('div');
+  particles.className='confetti';
+  particles.setAttribute('aria-hidden','true');
+  document.body.append(particles);
+  for(let i=0;i<26;i++){
+    const piece=document.createElement('i');
+    particles.append(piece);
+    const side=i%2?1:-1;
+    piece.style.background=['#ffcf61','#bcf4d6','#bca4ff','#ff6595'][i%4];
+    piece.style.left=side===1?'0':'100%';
+    const x=side*(7+Math.random()*32);
+    piece.animate([
+      {transform:'translate(0,0)',opacity:0},
+      {transform:`translate(${x*.65}vw,-${22+Math.random()*42}vh) rotate(220deg)`,opacity:1,offset:.4},
+      {transform:`translate(${x}vw,28vh) rotate(640deg)`,opacity:0}
+    ],{duration:1250+Math.random()*500,delay:Math.random()*160,easing:'ease-out'});
+  }
+  setTimeout(()=>particles.remove(),2000);
+}
+let drag;
+const story=$('main'), panel=$('article');
+function cancelDrag(){
+  drag=null;
+  panel.classList.remove('dragging');
+  panel.style.removeProperty('transform');
+}
+story.onpointerdown=e=>{
+  if($('#story').hidden || !e.isPrimary || e.button!==0 || e.target.closest('button')) return;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+  story.setPointerCapture(e.pointerId);
+};
+story.onpointermove=e=>{
+  if(!drag || drag.id!==e.pointerId) return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(Math.abs(dy)>12 && Math.abs(dy)>Math.abs(dx)) return cancelDrag();
+  if(!reducedMotion.matches && Math.abs(dx)>6){
+    panel.classList.add('dragging');
+    const shift=Math.max(-36,Math.min(36,dx*.24));
+    panel.style.transform=`translateX(${shift}px) rotate(${shift/24}deg)`;
+  }
+};
+story.onpointercancel=cancelDrag;
+story.onpointerup=e=>{
+  if(!drag || drag.id!==e.pointerId) return;
+  const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+  cancelDrag();
+  if(Math.abs(dy)>Math.abs(dx)+8) return;
+  const tap=e.pointerType!=='mouse' && Math.abs(dx)<9;
+  if(tap && e.clientX>innerWidth*.35 && e.clientX<innerWidth*.65) return;
+  if(!tap && Math.abs(dx)<Math.min(54,innerWidth*.12)) return;
+  const forward=tap?e.clientX>innerWidth/2:dx<0;
+  if(!forward) $('#prev').click();
+  else if(index<slides.length-1) $('#next').click();
 };
 $('#demo').onclick=()=>start({
   username:'demo',
