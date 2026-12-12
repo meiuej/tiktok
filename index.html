@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok Wrapped 2026 — Твой год в TikTok</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
+<body>
+<div id="flow" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
+<header>
+  <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="white" stroke="none" d="M12.5 1h4a5.9 5.9 0 0 0 6 5.9v4.2a10 10 0 0 1-6-2v7A7.3 7.3 0 1 1 10.1 9v4.3a3.14 3.14 0 1 0 2.4 3z"/></svg>TikTok</div>
+  <button id="sound" title="Музыка и звуковые эффекты" aria-label="Включить звук" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button>
+</header>
+<main>
+  <section id="home">
+    <h1><span>TikTok<br>Wrapped</span><em>2026</em></h1>
+    <p>Твой год в TikTok в одной истории.<br>Загрузи JSON-файл и узнай свои итоги.</p>
+    <div class="actions">
+      <input type="file" id="file" accept=".json,application/json" hidden>
+      <button class="primary" id="upload"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg>Загрузить JSON</button>
+      <button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14M12 17v.1"/></svg>Как получить JSON?</button>
+    </div>
+    <small><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Данные остаются на твоём устройстве</small>
+    <div id="status" role="status"></div>
+    <button class="link" id="demo"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8z"/></svg>Смотреть демо</button>
+  </section>
+  <section hidden id="story">
+    <div id="steps"></div>
+    <div id="counter"></div>
+    <article aria-live="polite"></article>
+    <div class="actions"><button id="prev">← Назад</button><button class="primary" id="next">Далее →</button><button id="share" class="primary" hidden><svg viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3"/></svg>Поделиться</button></div>
+    <div class="secondary"><button class="link" id="save" hidden>Сохранить PNG</button><button class="link" id="again" hidden>Сначала ↻</button><button class="link" id="exit">На главную</button></div>
+    <div id="notice" role="status"></div>
+  </section>
+</main>
+<footer><span>© 2026 TikTok Wrapped</span><button class="link" id="privacy">Конфиденциальность ↗</button></footer>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <button class="close" aria-label="Закрыть">×</button>
+  <div class="stage">
+    <div class="phone">
+      <div class="clock">9:41 <svg viewBox="0 0 66 14" aria-hidden="true"><path stroke-width="3" d="M2 12v-2m4 2V8m4 4V5m4 7V2M22 5q7-6 14 0m-11 3q4-3 8 0m-5 3h2"/><rect x="42" y="2" width="21" height="10" rx="3" stroke-width="1"/><path stroke-width="6" d="M47 7H58"/><path d="M65 6v2"/></svg></div>
+      <div id="screen"></div>
+    </div>
+  </div>
+  <section class="lesson">
+    <h2 id="guideTitle">Как получить JSON?</h2>
+    <div id="timeline"></div>
+    <div class="transport"><span id="position"></span><button id="play" class="link"></button></div>
+    <div id="instruction" aria-live="polite"></div>
+    <div class="actions">
+      <button id="back" aria-label="Назад">←</button>
+      <button class="primary" id="forward">Далее →</button>
+      <button class="primary" id="choose" hidden>Выбрать JSON</button>
+    </div>
+    <a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/support/faq_detail?id=7543597460594285112&amp;lang=ru">Справка TikTok ↗</a>
+  </section>
+</dialog>
+<dialog id="info">
+  <button class="close" aria-label="Закрыть">×</button>
+  <h2>Конфиденциальность</h2>
+  <p>Файл читается в твоём браузере. Сайт не отправляет его на сервер и не сохраняет копию. Закрой вкладку, чтобы очистить сессию.</p>
+  <p>Итоги учитывают только записи за 2026 год, которые есть в выгрузке. Время указано как в файле. TikTok может предоставлять историю лишь за часть года.</p>
+  <p>Это независимый проект, не связанный с TikTok или Spotify.</p>
+</dialog>
+<script src="art.js"></script>
+<script src="app.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

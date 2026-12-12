@@ -1,0 +1,99 @@
+@font-face{font-family:Anton;src:url(anton.ttf)}
+@font-face{font-family:Manrope;src:url(manrope.ttf);font-weight:200 800}
+*{box-sizing:border-box}
+:root{background:#111113;color:#faf9f4;--gold:#ffcf61;font:500 16px Manrope,Arial,sans-serif}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;position:relative;isolation:isolate;padding:0 4.2vw}
+body:before{content:"";position:absolute;inset:0;z-index:-1;background:center/100% 100% no-repeat url(aura.jpg)}
+#flow{display:none;position:absolute;inset:0;z-index:-1;justify-content:space-between;background:#09090b;pointer-events:none}
+body.reading #flow{display:flex}
+body.reading:before{display:none}
+#flow canvas{width:calc((100% - var(--story-width))/2 - 1vw);height:100%;mask-image:linear-gradient(transparent 2%,black 18%,black 82%,transparent 98%)}
+#flow canvas+canvas{transform:scaleX(-1)}
+header,footer,.brand,button,small,.actions{display:flex;align-items:center}
+header,footer{min-height:clamp(78px,11vh,120px);gap:12px}
+.brand{font:bold 30px Arial;letter-spacing:-1.6px;gap:8px;margin-right:auto}
+svg{width:1.32em;height:1.32em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brand svg{width:31px;height:34px;filter:drop-shadow(-2px -1px #25f4ee) drop-shadow(2px 2px #fe2c55)}
+button{border:1px solid #ffffff50;background:#131315ed;color:inherit;cursor:pointer;font:800 16px Manrope,Arial,sans-serif;border-radius:60px;height:58px;justify-content:center;gap:10px;padding:0 30px;transition:transform .18s,border-color .2s}
+button:hover{transform:translateY(-2px);border-color:white}
+button:active{transform:scale(.97)}
+header button,.close{height:44px;font-size:14px;padding:0 19px;font-weight:700}
+#sound,.close{padding:0;width:44px;font-size:16px}
+[aria-pressed=false] .on,[aria-pressed=true] .off,[hidden]{display:none}
+main{flex:1;display:grid;place-items:center;text-align:center;padding:32px 0}
+h1{position:relative;margin:0 auto;width:max-content;font:400 min(12vw,18vh,210px)/.95 Anton,Impact,sans-serif;letter-spacing:-.024em;text-transform:uppercase}
+h1 span{display:block;transform:skewX(-12deg) scaleX(.94);text-shadow:-.009em -.005em #95e9fc,.009em .005em #ff8475}
+em{position:absolute;top:-.88em;right:-.78em;display:grid;place-items:center;transform:rotate(12deg);font:400 .32em Anton;color:#111;letter-spacing:-.035em;width:3.38em;height:2.05em;isolation:isolate}
+em:before{content:"";position:absolute;inset:0;background:var(--gold);clip-path:var(--burst);z-index:-1}
+#home p{margin:clamp(24px,4vh,46px) auto 28px;font-size:clamp(17px,1.35vw,23px);line-height:1.5;letter-spacing:-.025em}
+.actions{justify-content:center;gap:14px}
+.primary{background:var(--gold);color:#111;border:none}
+.primary:hover{background:#ffdb83}
+.primary svg{stroke-width:2.3}
+#upload{padding:0 36px;font-size:17px}
+#help{border-color:#ffffff92;padding:0 23px}
+#help svg{color:var(--gold)}
+#help:hover{border-color:var(--gold)}
+#demo{margin:18px auto 0;color:#c5c4ca;font-size:14px;font-weight:600;gap:7px}
+#demo:hover{color:white}
+#demo svg{width:13px}
+small{font-size:13px;font-weight:500;justify-content:center;gap:6px;color:#b5b4b9;margin-top:20px}
+footer{justify-content:space-between;font-size:13px;color:#bcbcc1}
+.link{background:none;font:inherit;border:none;padding:0;height:40px}
+footer>*{text-shadow:0 1px 5px #000}
+#status{color:var(--gold);max-width:380px;margin:12px auto 0}
+#status:empty{display:none}
+body.drag main{outline:3px dashed var(--gold);border-radius:24px}
+dialog{color:inherit;background:#1a1a1c;width:min(92vw,510px);border:1px solid #ffffff40;border-radius:26px;padding:32px;line-height:1.6}
+dialog::backdrop{background:#000a;backdrop-filter:blur(8px)}
+.close{position:absolute;right:16px;top:16px;font-size:24px;width:36px;height:36px}
+h2{margin:0 24px 20px 0;letter-spacing:-.04em}
+ol{padding-left:22px}
+li{margin:14px 0}
+li::marker{color:var(--gold);font-weight:800}
+dialog .primary{margin-top:24px;width:100%}
+body{--story-width:min(43vw,550px)}
+#story{width:var(--story-width);touch-action:pan-y}
+#steps{display:flex;gap:5px;margin-bottom:22px}
+#steps i{background:#ffffff42;flex:1;height:4px;border-radius:6px}
+#steps .filled{background:var(--gold)}
+#counter{font-size:13px;letter-spacing:.12em;font-weight:800}
+article{display:flex;flex-direction:column;justify-content:center;min-height:42vh;padding:24px 0}
+article h2{margin:0;font-size:clamp(26px,3vw,48px);line-height:1.1}
+article strong{color:var(--gold);letter-spacing:-.065em;font:800 min(9vw,13vh)/1.3 Manrope;transform:skew(-9deg)}
+article p{margin:12px 0;font-size:18px}
+article div{display:flex;justify-content:space-between;border-bottom:1px solid #fff4;padding:9px 0;font-size:18px}
+article b{color:var(--gold)}
+.secondary{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:12px;font-size:14px;color:#ccc;flex-wrap:wrap}
+#notice{color:var(--gold);font-size:14px}
+#story #share{padding:0 20px}
+#story:has(#share:not([hidden])) #prev{padding:0 18px}
+@media(max-aspect-ratio:6/5){
+  body:before{background-size:120% 100%}
+  body{--story-width:60vw}
+}
+@media(max-width:720px){
+  body{padding:0 5vw}
+  body:before{background-size:139% 100%}
+  header{gap:7px}
+  .brand{font-size:22px;gap:5px}
+  .brand svg{width:23px}
+  header button,#sound{font-size:12px;height:36px;padding:0 11px;gap:5px}
+  #sound{width:36px;padding:0;font-size:14px}
+  h1{font-size:17vw}
+  #home p{font-size:clamp(14px,3.8vw,18px)}
+  .actions{gap:11px}
+  #home .actions{flex-direction:column}
+  #home .actions button{width:min(72vw,300px);height:52px}
+  small{font-size:11px}
+  footer{font-size:11px;min-height:64px}
+  body{--story-width:72vw}
+  article strong{font-size:14vw}
+  #story button{padding:0 18px;font-size:14px;height:48px}
+  #story .secondary button{padding:0;font-size:12px;height:35px}
+  #story .secondary{gap:4px 12px}
+  #story #share,#story:has(#share:not([hidden])) #prev{padding:0 12px;gap:5px}
+  article div{font-size:15px}
+  dialog{padding:26px 20px;font-size:14px}
+}
+@media(max-width:370px){#help{font-size:14px;padding:0 10px}.brand{font-size:19px}footer{font-size:10px}}
